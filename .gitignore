@@ -9,3 +9,7 @@
 
 # the skill lock is environment-specific
 skills-lock.json
+
+# excluded from handoff — Matt Pocock's /teach skill (get it from his course)
+.agents/
+.claude

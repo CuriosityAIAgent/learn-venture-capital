@@ -34,17 +34,24 @@ That's it. Each lesson has clean visuals, a worked example, and a quiz (select a
 | `learning-records/*.md` | What the learner has actually understood — drives what to teach next. |
 | `assets/lesson.css`, `assets/quiz.js` | **Master copies** of the shared styling + quiz logic. |
 | `NOTES.md` | Teaching preferences + **the format rules** (read this before authoring a lesson). |
-| `.agents/skills/teach/` | Matt Pocock's `/teach` skill definition (see licensing note below). |
 
 ---
 
 ## 🛠️ Continuing the course with Claude Code
 
-1. Open this folder in Claude Code.
+> **Note:** This repo does **not** bundle the `/teach` skill itself — get it from
+> [Matt Pocock's course](https://www.aihero.dev/) and drop it into `.claude/skills/teach/`.
+> Everything else needed to continue (mission, resources, learning records, format rules) is here.
+
+1. Install the `/teach` skill (see note above) and open this folder in Claude Code.
 2. Run `/teach`. The skill reads `MISSION.md`, `NOTES.md`, `RESOURCES.md`, and the
    `learning-records/` to work out what to teach next, then builds the next lesson.
 3. Ask it for a specific topic, or let it pick the next step in the learner's zone of proximal
    development.
+
+Even **without** the skill, you (or any AI agent) can extend the course by hand: read `NOTES.md`
+for the format rules, copy an existing lesson in `lessons/` as a template, and follow the same
+self-contained pattern.
 
 ### ⚠️ Non-negotiable format rules (this is what makes the visuals work)
 
@@ -81,7 +88,6 @@ should be verified against the cited primary source. When in doubt, open the sou
 
 ## 📄 Licensing note
 
-The `/teach` skill in `.agents/skills/teach/` is **Matt Pocock's**, included so the course can be
-continued. If you don't already have access to it, get it from the same place this learner did
-rather than treating it as freely redistributable. The lesson content in this repo is a personal
-study aid.
+The lesson content in this repo is a personal study aid. The `/teach` skill used to build it is
+**Matt Pocock's** and is **not** included here — get it from his course if you want to continue
+building lessons.
