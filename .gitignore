@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# editor / OS cruft
+*.swp
+.idea/
+.vscode/
+
+# the skill lock is environment-specific
+skills-lock.json

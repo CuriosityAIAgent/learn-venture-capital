@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 — The VC Business Model</title>
+<style>
+/* ============================================================
+   Self-contained copy of assets/lesson.css (master lives there).
+   Inlined because browsers block file:// pages from loading CSS
+   in a sibling directory. Keep in sync with the master.
+   Modern, clean, app-like: sans-serif, white cards, teal accent.
+   ============================================================ */
+:root{
+  --ink:#14181f; --ink-soft:#5b6675; --ink-faint:#8a94a3;
+  --bg:#f5f7fa; --surface:#ffffff; --line:#e7ebf0; --line-soft:#eef1f5;
+  --accent:#0e7c8b; --accent-ink:#0a5a66; --accent-wash:#e6f3f5;
+  --amber:#c9772a; --amber-wash:#fbf1e6;
+  --good:#1f9d57; --good-wash:#e8f7ee; --bad:#d24b4b; --bad-wash:#fbecec;
+  --shadow-sm:0 1px 2px rgba(20,24,31,.04),0 1px 3px rgba(20,24,31,.06);
+  --shadow-md:0 2px 4px rgba(20,24,31,.04),0 6px 16px rgba(20,24,31,.08);
+  --radius:14px; --radius-sm:10px; --maxw:44rem;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+html{font-size:17px;-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);line-height:1.65;letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:3rem 1.5rem 6rem;}
+.masthead{margin-bottom:2rem;}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .7rem;}
+.masthead h1{font-size:clamp(1.9rem,5vw,2.5rem);line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:0 0 .6rem;}
+.masthead .dek{font-size:1.1rem;color:var(--ink-soft);font-weight:400;margin:0;line-height:1.45;}
+h2{font-size:1.45rem;font-weight:750;letter-spacing:-.02em;margin:3.25rem 0 .4rem;}
+h2 .h2-rule{display:block;width:38px;height:4px;border-radius:99px;background:var(--accent);margin-top:.6rem;}
+h3{font-size:1.08rem;font-weight:700;margin:1.8rem 0 .3rem;}
+p{margin:.85rem 0;}
+a{color:var(--accent-ink);text-decoration:none;font-weight:600;border-bottom:1.5px solid rgba(14,124,139,.25);transition:border-color .15s;}
+a:hover{border-bottom-color:var(--accent);}
+strong{font-weight:700;color:var(--ink);} small{font-size:.82rem;color:var(--ink-soft);}
+.lede{font-size:1.16rem;line-height:1.55;color:#232a34;}
+.callout,.worked,.quiz,.source-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);}
+.callout{padding:1.15rem 1.35rem;margin:1.5rem 0;border-left:4px solid var(--accent);}
+.callout.amber{border-left-color:var(--amber);}
+.callout .label{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;}
+.callout.amber .label{color:var(--amber);}
+.callout .label::before{content:"";width:8px;height:8px;border-radius:99px;background:var(--accent);display:inline-block;}
+.callout.amber .label::before{background:var(--amber);}
+.callout p:first-of-type{margin-top:0;} .callout p:last-child{margin-bottom:0;}
+.note{font-size:.92rem;color:var(--ink-soft);background:var(--line-soft);border-radius:var(--radius-sm);padding:.85rem 1.1rem;margin:1.4rem 0;}
+.note strong{color:var(--ink);}
+figure{margin:1.8rem 0;}
+.diagram-frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow-sm);}
+figure svg{display:block;max-width:100%;height:auto;margin:0 auto;}
+figcaption{font-size:.85rem;color:var(--ink-faint);margin-top:.7rem;text-align:center;line-height:1.45;}
+.worked{padding:1.25rem 1.45rem;margin:1.5rem 0;} .worked h3{margin-top:0;}
+.worked table{width:100%;border-collapse:collapse;font-size:.95rem;}
+.worked td{padding:.45rem 0;border-bottom:1px solid var(--line-soft);}
+.worked td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;}
+.worked tr:last-child td{border-bottom:none;}
+.worked .total td{border-top:2px solid var(--ink);font-weight:800;padding-top:.6rem;color:var(--accent-ink);}
+.quiz{padding:1.35rem 1.5rem;margin:1.6rem 0;}
+.quiz-head{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;display:flex;align-items:center;gap:.45rem;}
+.quiz-head::before{content:"\2713";display:grid;place-items:center;width:18px;height:18px;border-radius:99px;background:var(--accent);color:#fff;font-size:.7rem;}
+.quiz-progress{font-size:.82rem;color:var(--ink-faint);margin:0 0 1rem;}
+.quiz-question{margin:1.4rem 0;padding-top:1.4rem;border-top:1px solid var(--line-soft);}
+.quiz-question:first-of-type{padding-top:0;border-top:none;}
+.quiz-question .q{font-weight:650;margin:0 0 .85rem;font-size:1.02rem;}
+.quiz-options{display:flex;flex-direction:column;gap:.55rem;}
+.quiz-option{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;font-family:inherit;font-size:.96rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:.7rem .9rem;cursor:pointer;transition:border-color .12s,background .12s,box-shadow .12s;}
+.quiz-option::before{content:"";flex:0 0 auto;width:18px;height:18px;border-radius:99px;border:2px solid #c4cdd8;background:var(--surface);transition:all .12s;}
+.quiz-option:hover{border-color:var(--accent);background:var(--accent-wash);}
+.quiz-option.selected{border-color:var(--accent);background:var(--accent-wash);}
+.quiz-option.selected::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface);}
+.quiz-question.answered .quiz-option{cursor:default;}
+.quiz-question.answered .quiz-option:hover{background:var(--surface);}
+.quiz-question.answered .quiz-option:not(.is-correct):not(.is-wrong-pick){opacity:.5;}
+.quiz-option.is-correct{border-color:var(--good);background:var(--good-wash);font-weight:650;}
+.quiz-option.is-correct::before{content:"\2713";border-color:var(--good);background:var(--good);color:#fff;font-size:.7rem;display:grid;place-items:center;box-shadow:none;}
+.quiz-option.is-wrong-pick{border-color:var(--bad);background:var(--bad-wash);}
+.quiz-option.is-wrong-pick::before{content:"\2715";border-color:var(--bad);background:var(--bad);color:#fff;font-size:.7rem;display:grid;place-items:center;box-shadow:none;}
+.quiz-check{font-family:inherit;font-size:.9rem;font-weight:700;color:#fff;background:var(--accent);border:none;border-radius:99px;padding:.55rem 1.4rem;margin-top:1rem;cursor:pointer;transition:background .12s;}
+.quiz-check:hover{background:var(--accent-ink);}
+.quiz-check:disabled{background:#c4cdd8;cursor:not-allowed;}
+.quiz-question.answered .quiz-check{display:none;}
+.quiz-feedback{display:none;margin-top:.95rem;padding:.85rem 1rem;border-radius:var(--radius-sm);font-size:.92rem;line-height:1.55;background:var(--line-soft);border-left:3px solid var(--ink-faint);}
+.quiz-question.answered .quiz-feedback{display:block;}
+.quiz-question.answered .quiz-feedback.right{background:var(--good-wash);border-left-color:var(--good);}
+.quiz-question.answered .quiz-feedback.wrong{background:var(--bad-wash);border-left-color:var(--bad);}
+.quiz-feedback .verdict{font-weight:800;}
+.quiz-feedback .verdict.right{color:var(--good);} .quiz-feedback .verdict.wrong{color:var(--bad);}
+.source-block{padding:1.3rem 1.5rem;margin:2.5rem 0 1.5rem;border-top:4px solid var(--amber);}
+.source-block .label{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:.5rem;}
+.source-block p{margin:.4rem 0;}
+.cite{font-size:.65rem;vertical-align:super;line-height:0;color:var(--accent);font-weight:700;}
+.ask-teacher{background:var(--amber-wash);border:1px solid #f0ddc4;border-radius:var(--radius);padding:1.1rem 1.3rem;margin:2rem 0 0;font-size:.95rem;box-shadow:var(--shadow-sm);}
+.ask-teacher strong{color:var(--amber);}
+.lesson-nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:2.5rem;padding-top:1.3rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink-soft);}
+.pill{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .7rem;border-radius:99px;background:var(--accent-wash);color:var(--accent-ink);}
+@media print{
+  body{padding:0;background:#fff;font-size:11pt;}
+  .callout,.worked,.quiz,.source-block,.diagram-frame,.ask-teacher{box-shadow:none;break-inside:avoid;}
+  figure{break-inside:avoid;} .quiz-check{display:none;} .quiz-feedback{display:block!important;}
+  a{color:var(--ink);border:none;} .lesson-nav{display:none;}
+}
+@media (max-width:600px){html{font-size:16px;} .wrap{padding:2rem 1.05rem 4rem;}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Lesson 01 · Foundations</p>
+  <h1>The VC Business Model</h1>
+  <p class="dek">How a venture fund actually makes money — and why the “power law” quietly decides everything a VC does.</p>
+</header>
+
+<p class="lede">Before your internship, get one thing rock-solid: <strong>a VC firm is a money-management business.</strong> It’s handed money by other people, invests it in startups, and gets paid in two specific ways. Once this model clicks, almost every strange thing VCs do starts to make sense.</p>
+
+<div class="callout">
+  <span class="label">The whole business in one sentence</span>
+  <p>A VC firm raises a <strong>fund</strong> from outside investors (<strong>LPs</strong>), invests it in startups over ~10 years, and earns a <strong>2% annual fee</strong> plus <strong>20% of the profits</strong> — but only wins big if a tiny handful of investments become enormous.</p>
+</div>
+
+<h2>The two sides: who manages, who funds<span class="h2-rule"></span></h2>
+
+<p>Every venture fund has two kinds of people. Get these two terms right and you’ll follow most internal conversations from day one:</p>
+
+<div class="callout amber">
+  <span class="label">The two roles</span>
+  <p><strong>GP — General Partner.</strong> The VC firm itself. They <em>manage</em> the fund, make the investment decisions, and do the work. This is the team you’re joining.</p>
+  <p><strong>LP — Limited Partner.</strong> The outside investors who <em>supply</em> the money but stay hands-off — pension funds, university endowments, sovereign wealth funds, family offices. (A whole lesson is coming on them.)</p>
+</div>
+
+<p>The money moves in a loop: the GP raises capital from LPs, deploys it into startups, and — years later — sends the proceeds of any successful exits back to the LPs, keeping a slice for itself.</p>
+
+<figure>
+  <div class="diagram-frame">
+  <svg viewBox="0 0 720 400" role="img" aria-label="Money flows from LPs to the VC fund, into startups, and back again">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/>
+      </marker>
+      <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#5f8a32"/>
+      </marker>
+    </defs>
+    <rect x="24" y="150" width="150" height="110" rx="12" fill="#eef4f8" stroke="#2f6f9f" stroke-width="2"/>
+    <text x="99" y="185" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#2f6f9f">LPs</text>
+    <text x="99" y="205" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#5b6675">Limited Partners</text>
+    <text x="99" y="223" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#8a94a3">pensions · endowments</text>
+    <text x="99" y="238" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10" fill="#8a94a3">SWFs · family offices</text>
+    <rect x="285" y="133" width="160" height="144" rx="12" fill="#e6f3f5" stroke="#0e7c8b" stroke-width="2.5"/>
+    <text x="365" y="170" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="15" font-weight="800" fill="#0a5a66">THE FUND</text>
+    <text x="365" y="190" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#5b6675">managed by the</text>
+    <text x="365" y="207" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#c9772a">GP (the VC firm)</text>
+    <text x="365" y="233" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#5b6675">keeps: 2% fee</text>
+    <text x="365" y="248" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#5b6675">+ 20% carry</text>
+    <rect x="560" y="120" width="135" height="40" rx="10" fill="#eef4e3" stroke="#5f8a32" stroke-width="1.5"/>
+    <text x="627" y="145" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#4e6b29" font-weight="700">Startup</text>
+    <rect x="560" y="185" width="135" height="40" rx="10" fill="#eef4e3" stroke="#5f8a32" stroke-width="1.5"/>
+    <text x="627" y="210" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#4e6b29" font-weight="700">Startup</text>
+    <rect x="560" y="250" width="135" height="40" rx="10" fill="#eef4e3" stroke="#5f8a32" stroke-width="1.5"/>
+    <text x="627" y="275" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="12" fill="#4e6b29" font-weight="700">Startup</text>
+    <path d="M174 178 C 220 165, 245 165, 283 165" fill="none" stroke="#8a94a3" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="230" y="150" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#5b6675" font-weight="600">① commit capital</text>
+    <path d="M445 173 C 500 150, 520 140, 558 140" fill="none" stroke="#8a94a3" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M445 200 L 558 205" fill="none" stroke="#8a94a3" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M445 227 C 500 250, 520 262, 558 268" fill="none" stroke="#8a94a3" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="500" y="188" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#5b6675" font-weight="600">② invest</text>
+    <path d="M627 290 C 627 342, 460 342, 410 279" fill="none" stroke="#5f8a32" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+    <text x="505" y="347" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#4e6b29" font-weight="700">③ exits return $$$</text>
+    <path d="M300 279 C 230 332, 150 300, 110 262" fill="none" stroke="#5f8a32" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+    <text x="188" y="320" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#4e6b29" font-weight="700">④ return capital + 80% profit</text>
+  </svg>
+  </div>
+  <figcaption>The capital loop. LPs supply the money (①); the GP invests it (②); winners exit (③); proceeds flow back to LPs, with the GP keeping its fee and carry (④).</figcaption>
+</figure>
+
+<h2>How the GP gets paid: “2 and 20”<span class="h2-rule"></span></h2>
+
+<p>This is the most-quoted phrase in venture, and you should be able to explain it cold. The GP earns money two ways:<span class="cite">1</span></p>
+
+<div class="callout">
+  <span class="label">The two income streams</span>
+  <p><strong>① Management fee — “the 2.”</strong> Roughly <strong>2% of the fund per year</strong>, paid regardless of performance. It keeps the lights on: salaries, rent, your stipend. It’s a <em>salary</em>, not a prize.</p>
+  <p><strong>② Carried interest — “the 20,” a.k.a. carry.</strong> <strong>20% of the fund’s profits.</strong> This is the real prize, and it only materialises if the fund makes money. Carry is <em>why</em> VCs chase huge outcomes — it’s where partners get rich.</p>
+</div>
+
+<div class="worked">
+  <h3>Worked example — a $100M fund</h3>
+  <p>Say LPs commit <strong>$100M</strong>. Watch both income streams:</p>
+  <table>
+    <tr><td>Management fee — 2% × $100M × ~10 years</td><td>≈ $20M</td></tr>
+    <tr><td>Capital actually invested in startups</td><td>≈ $80M</td></tr>
+  </table>
+  <p style="margin-top:1.1rem;">Now suppose those investments eventually return <strong>$300M</strong>. How is it split?</p>
+  <table>
+    <tr><td>LPs get their capital back <em>first</em></td><td>$100M</td></tr>
+    <tr><td>Profit remaining</td><td>$200M</td></tr>
+    <tr class="total"><td>GP carry — 20% of the $200M profit</td><td>$40M</td></tr>
+    <tr><td>LPs keep the other 80%</td><td>$160M</td></tr>
+  </table>
+  <p style="margin-top:1.1rem; margin-bottom:0;"><small>A 3× fund earns the GP ~$40M of carry. Triple your money and the partnership does very well; merely double it and the carry shrinks fast — which is exactly why “good enough” doesn’t cut it in venture.<span class="cite">2</span></small></p>
+</div>
+
+<div class="note">
+  <strong>Fund lifecycle, briefly.</strong> A fund runs ~10 years: an <em>investment period</em> (~years 1–4, making new bets), then a <em>harvest period</em> (~years 5–10, helping winners grow and waiting for exits). Early on the fund looks like a <em>loss</em> — fees go out, nothing has exited yet — then it swings up as winners pay off. That dip-then-rise shape is the <strong>J-curve</strong>.
+</div>
+
+<h2>The one idea behind everything: the power law<span class="h2-rule"></span></h2>
+
+<p>Here’s the mental model that explains VC behaviour better than any other. Startup returns are <strong>not</strong> spread evenly. In a typical fund, <em>most</em> investments return little or nothing, and a <em>single</em> outlier can return more than the entire rest of the fund combined. This is the <strong>power law</strong>.<span class="cite">3</span></p>
+
+<figure>
+  <div class="diagram-frame">
+  <svg viewBox="0 0 720 320" role="img" aria-label="Most investments return near zero while one returns the entire fund">
+    <line x1="60" y1="260" x2="700" y2="260" stroke="#c4cdd8" stroke-width="1.5"/>
+    <text x="48" y="265" text-anchor="end" font-family="-apple-system, sans-serif" font-size="10" fill="#8a94a3">$0</text>
+    <text x="22" y="150" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" fill="#5b6675" transform="rotate(-90 22 150)">money returned →</text>
+    <rect x="70"  y="252" width="46" height="8"   rx="2" fill="#d2d8e0"/>
+    <rect x="128" y="248" width="46" height="12"  rx="2" fill="#d2d8e0"/>
+    <rect x="186" y="255" width="46" height="5"   rx="2" fill="#d2d8e0"/>
+    <rect x="244" y="240" width="46" height="20"  rx="2" fill="#d2d8e0"/>
+    <rect x="302" y="258" width="46" height="2"   rx="1" fill="#d2d8e0"/>
+    <rect x="360" y="244" width="46" height="16"  rx="2" fill="#d2d8e0"/>
+    <rect x="418" y="205" width="46" height="55"  rx="3" fill="#9ec06a"/>
+    <rect x="476" y="232" width="46" height="28"  rx="2" fill="#d2d8e0"/>
+    <rect x="534" y="222" width="46" height="38"  rx="3" fill="#9ec06a"/>
+    <rect x="600" y="40" width="60" height="220"  rx="4" fill="#0e7c8b"/>
+    <text x="630" y="32" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" fill="#0a5a66">the “fund-returner”</text>
+    <path d="M70 280 L70 286 L406 286 L406 280" fill="none" stroke="#c4cdd8" stroke-width="1"/>
+    <text x="238" y="302" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#8a94a3">most bets: little or nothing</text>
+    <text x="630" y="302" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="10.5" fill="#0a5a66" font-weight="700">1 bet ≥ all the rest</text>
+  </svg>
+  </div>
+  <figcaption>Ten investments, ranked by outcome. The single teal bar on the right can be worth more than every other investment combined — it alone “returns the fund.”</figcaption>
+</figure>
+
+<div class="callout amber">
+  <span class="label">Why this matters for you, day one</span>
+  <p>Because one company has to pay for all the failures, VCs only get excited about startups that could become <strong>massive</strong> — big enough to “return the fund” on their own. So a partner will ask, of almost any deal: <em>“Can this be a fund-returner?”</em> A solid business that could sell for $30M is, to a VC, often a <strong>pass</strong> — not because it’s bad, but because the math of the power law has no room for it.</p>
+</div>
+
+<h2>Check yourself<span class="h2-rule"></span></h2>
+<p>Try to <em>recall</em> each answer before you select it — the effort of retrieval is what makes this stick. Pick an option, then hit <strong>Check answer</strong>.</p>
+
+<div class="quiz">
+  <div class="quiz-head">Retrieval practice</div>
+  <p class="quiz-progress">Lesson 1 · 3 questions · select an answer, then check it.</p>
+
+  <div class="quiz-question">
+    <p class="q">Your firm — the team making the investment decisions — plays which role in the fund?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">The Limited Partner role</button>
+      <button class="quiz-option" data-correct="true">The General Partner role</button>
+      <button class="quiz-option" data-correct="false">The institutional investor</button>
+    </div>
+    <button class="quiz-check" disabled>Check answer</button>
+    <div class="quiz-feedback">The GP (General Partner) is the VC firm that manages the fund and makes the calls. LPs are the outside investors who supply capital but stay hands-off.</div>
+  </div>
+
+  <div class="quiz-question">
+    <p class="q">In “2 and 20,” which part is the real source of a partner’s wealth?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">The 2% — the yearly fee</button>
+      <button class="quiz-option" data-correct="true">The 20% — carried interest</button>
+      <button class="quiz-option" data-correct="false">Neither one; it is salary</button>
+    </div>
+    <button class="quiz-check" disabled>Check answer</button>
+    <div class="quiz-feedback">The 2% management fee is essentially salary — it keeps the firm running. Carried interest (20% of profits) is the prize, and it only pays out if the fund makes money.</div>
+  </div>
+
+  <div class="quiz-question">
+    <p class="q">Under the power law, why might a VC pass on a healthy startup likely to sell for $30M?</p>
+    <div class="quiz-options">
+      <button class="quiz-option" data-correct="false">It is far too risky a bet</button>
+      <button class="quiz-option" data-correct="true">Too small to return the fund</button>
+      <button class="quiz-option" data-correct="false">The founders lack ambition</button>
+    </div>
+    <button class="quiz-check" disabled>Check answer</button>
+    <div class="quiz-feedback">Returns are dominated by a few giant outliers, so each bet must have the <em>potential</em> to return the whole fund. A reliable $30M outcome simply isn’t big enough to move a venture fund’s math — even though it’s a perfectly good business.</div>
+  </div>
+</div>
+
+<div class="source-block">
+  <span class="label">★ Read this next — your primary source</span>
+  <p><strong>“16 Definitions on the Economics of VC” — Scott Kupor, Andreessen Horowitz.</strong> Free, short, authoritative. It nails down every term in this lesson (LP, GP, capital call, fee, carry, J-curve) straight from a top-tier firm.</p>
+  <p><a href="https://a16z.com/16-definitions-on-the-economics-of-vc/">a16z.com/16-definitions-on-the-economics-of-vc</a></p>
+  <p style="margin-top:0.6rem;"><small>Going deeper later: Kupor’s book <em>Secrets of Sand Hill Road</em> is the best beginner walkthrough of the whole business. For the power law in the founder’s own words, read Paul Graham’s <a href="https://www.paulgraham.com/swan.html">“Black Swan Farming.”</a> Full list in the workspace <strong>RESOURCES.md</strong>.</small></p>
+</div>
+
+<div class="ask-teacher">
+  💬 <strong>I’m your teacher — ask me anything.</strong> Fuzzy on why LPs get their capital back before the GP takes carry? Curious what a “capital call” actually is, or how this differs at the fund you’re joining? Just ask. The questions you raise shape what we build next.
+</div>
+
+<nav class="lesson-nav">
+  <span class="pill">Lesson 1 of the course</span>
+  <span>Up next → <strong>How VCs evaluate a deal</strong>, or <strong>the power law &amp; portfolio</strong> — your call.</span>
+</nav>
+
+</main>
+<script>
+/* Self-contained copy of assets/quiz.js (master lives there).
+   Select an option -> "Check answer" -> verdict + correct answer revealed. */
+(function () {
+  function onClick(e) {
+    var opt = e.target.closest('.quiz-option');
+    if (opt) return select(opt);
+    var check = e.target.closest('.quiz-check');
+    if (check) return grade(check);
+  }
+  function select(opt) {
+    var q = opt.closest('.quiz-question');
+    if (!q || q.classList.contains('answered')) return;
+    q.querySelectorAll('.quiz-option').forEach(function (o) { o.classList.remove('selected'); });
+    opt.classList.add('selected');
+    var btn = q.querySelector('.quiz-check');
+    if (btn) btn.disabled = false;
+  }
+  function grade(btn) {
+    var q = btn.closest('.quiz-question');
+    if (!q || q.classList.contains('answered')) return;
+    var chosen = q.querySelector('.quiz-option.selected');
+    if (!chosen) return;
+    q.classList.add('answered');
+    var correct = chosen.dataset.correct === 'true';
+    var correctText = '';
+    q.querySelectorAll('.quiz-option').forEach(function (o) {
+      o.classList.remove('selected');
+      if (o.dataset.correct === 'true') { o.classList.add('is-correct'); correctText = o.textContent.trim(); }
+    });
+    if (!correct) chosen.classList.add('is-wrong-pick');
+    var fb = q.querySelector('.quiz-feedback');
+    if (fb) {
+      fb.classList.add(correct ? 'right' : 'wrong');
+      if (!fb.querySelector('.verdict')) {
+        var v = document.createElement('span');
+        v.className = 'verdict ' + (correct ? 'right' : 'wrong');
+        v.textContent = correct ? 'Correct. ' : 'Not quite — the right answer is “' + correctText + '”. ';
+        fb.insertBefore(v, fb.firstChild);
+      }
+    }
+  }
+  document.addEventListener('click', onClick);
+})();
+</script>
+</body>
+</html>
